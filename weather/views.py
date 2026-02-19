@@ -8,7 +8,7 @@ from django.shortcuts import render
 def weather(request):
     if request.method == "POST":
         city = request.POST["city"]
-
+        #change the source link with you own open weather map api 
         source = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={settings.OPENWEATHER_API_KEY}"
         response = requests.get(source.format(city))
         list_of_data = response.json()
