@@ -1,6 +1,7 @@
 import json
 
 import requests
+from django.conf import settings
 from django.shortcuts import render
 
 
@@ -8,8 +9,7 @@ def weather(request):
     if request.method == "POST":
         city = request.POST["city"]
 
-        source = "https://api.openweathermap.org/data/2.5/weather?q={}&appid=940b75982a968eecf2df1d34fc01da9c"
-
+        source = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={settings.OPENWEATHER_API_KEY}"
         response = requests.get(source.format(city))
         list_of_data = response.json()
 
